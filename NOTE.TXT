@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>message</title>
+    <link rel="stylesheet" type="text/css" href="./css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+</head>
+
+<body>
+    <div class="buttons">
+        <button onclick="showMessage(successMsg)">Success</button>
+        <button onclick="showMessage(errorMsg )">Error</button>
+        <button onclick="showMessage(invalidMsg)">Invalid</button>
+    </div>
+
+    <div id="message_box">
+
+    </div>
+    <script>
+        let messageBox = document.getElementById('message_box');
+
+        let successMsg = '<i class="fa-solid fa-circle-check"></i> Successfully';
+        let errorMsg = '<i class="fa-solid fa-circle-xmark"></i> Please Fix The Error';
+        let invalidMsg = '<i class="fa-solid fa-circle-exclamation"></i> System Invalid';
+
+        function showMessage(msg) {
+            let message = document.createElement('div');
+            message.classList.add('message');
+            message.innerHTML = msg;
+            messageBox.appendChild(message);
+            
+            if(msg.includes('Error')){
+                message.classList.add('Error');
+            }
+             if(msg.includes('Invalid')){
+                message.classList.add('Invalid');
+            }
+
+            setTimeout(()=>{
+                message.remove();
+            },5000);
+        }
+    </script>
+</body>
+
+</html>
+style{
+    
+.buttons {
+    margin: 50px;
+}
+
+.buttons button {
+    background: #333;
+    color: #fff;
+    border: 0;
+    outline: 0;
+    width: 120px;
+    height: 40px;
+    margin: 5px;
+    cursor: pointer;
+}
+#message_box{
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 20px;
+}
+.message{
+    width: 400px;
+    height: 80px;
+    background: #fff;
+    font-weight: 500;
+    margin: 15px 0;
+    box-shadow: 0 0 20px rgba(0, 0, 0, .3);
+    display: flex;
+    align-items: center;
+    font-size: 2rem;
+    border-radius: .5rem;
+    position: relative;
+    transform: translateX(100%);
+    animation: moveleft .5s linear forwards;
+}
+@keyframes moveleft{
+    100%{
+        transform: translateX(0);
+    }
+}
+.message i{
+    margin: 0 20px;
+    font-size: 35px;
+    color: green;
+}
+.message.Error i{
+    color: red;
+}
+.message.Invalid i{
+    color: orange;
+}
+.message::after{
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 5px;
+    background: green;
+    animation: anim 5s linear forwards;
+}
+@keyframes anim{
+    100%{
+        width: 0;
+
+    }
+}
+.message.Error::after{
+    background: red;
+}
+.message.Invalid::after{
+    background: orange;
+}
+}
